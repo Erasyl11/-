@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Еламан & Жансая — Үйлену Тойын</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-clean: #ffffff;          
+            --bg-card: rgba(247, 250, 246, 0.95);            
+            --green-primary: #194d33;     
+            --green-border: #236c47;      
+            --gold-linear: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --gold-solid: #b38728;
+            --heart-pink: #d63384;
+            --shadow-premium: 0 15px 35px rgba(25, 77, 51, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-clean);
+            color: var(--green-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+            border: 12px solid var(--green-border);
+            min-height: 100vh;
+        }
+
+        .gold-text {
+            background: var(--gold-linear);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .fade-in-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-image {
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            position: relative;
+            height: 95vh;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), url('w.jpeg');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid var(--green-border);
+        }
+
+        .hero-container {
+            width: 100%;
+            max-width: 600px;
+            animation: fadeInDown 1.5s ease-out;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+            padding: 0 10px;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 2.8rem;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            color: #ffffff;
+            background: var(--gold-linear);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            word-wrap: break-word;
+            white-space: nowrap; /* Осы жерге қосылды */
+        }
+
+        .header-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #ffffff;
+            font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .invitation-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('w2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .invitation-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.92);
+            padding: 40px 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(35, 108, 71, 0.1);
+        }
+
+        .invitation-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+
+        .poem-box {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #222222;
+            padding: 0 10px;
+            font-weight: 500;
+        }
+
+        .poem-line {
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .poem-separator {
+            font-size: 1.3rem;
+            color: var(--gold-solid);
+            margin: 20px 0;
+            display: block;
+        }
+
+        .details-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('w3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-top: 3px solid var(--green-border);
+            border-bottom: 3px solid var(--green-border);
+        }
+
+        .details-box {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            border-radius: 24px;
+            background-color: rgba(255, 255, 255, 0.96);
+            border: 3px solid var(--green-border);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .section-tag {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--green-primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .date-title-box {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--green-primary);
+        }
+
+        .calendar-container {
+            max-width: 300px;
+            margin: 0 auto 25px auto;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .calendar-days-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #777777;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 5px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            row-gap: 12px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: #333333;
+        }
+
+        .calendar-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 35px;
+            position: relative;
+        }
+
+        .calendar-cell.empty {
+            visibility: hidden;
+        }
+
+        .calendar-cell.selected-heart {
+            color: #ffffff;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        .calendar-cell.selected-heart::before {
+            content: "\f004"; 
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            font-size: 2.1rem;
+            color: var(--heart-pink);
+            z-index: -1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .time-box {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            margin-top: 15px;
+            background-color: #f0f5f1;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .restaurant-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-top: 10px;
+            color: var(--gold-solid);
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .restaurant-box p {
+            color: #444444;
+            margin-top: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: #ffffff;
+            padding: 50px 20px 30px 20px;
+            text-align: center;
+        }
+
+        .rsvp-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.15rem;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 14px 35px;
+            background-color: var(--green-primary);
+            border-radius: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 20px rgba(25, 77, 51, 0.2);
+            transition: all 0.3s;
+        }
+
+        .phone-link:hover {
+            transform: translateY(-3px);
+            background-color: var(--green-border);
+            box-shadow: 0 15px 25px rgba(25, 77, 51, 0.3);
+        }
+
+        .developer-credits {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #888888;
+            border-top: 1px solid #eeeeee;
+            padding-top: 25px;
+        }
+
+        .developer-credits span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--gold-solid);
+            text-transform: none;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            body { border: 8px solid var(--green-border); }
+            .header-title { font-size: 1.6rem; } /* Мәтінді кішірейттім */
+            .header-subtitle { font-size: 1rem; letter-spacing: 2px; }
+            .invitation-section h2 { font-size: 1.8rem; }
+            .poem-box { font-size: 1.1rem; line-height: 1.8; }
+            .date-title-box { font-size: 1.7rem; }
+            .restaurant-box h3 { font-size: 1.5rem; }
+            .invitation-section { padding: 50px 15px; }
+            .details-section { padding: 50px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-container">
+            <h1 class="header-title">Еламан & Жансая</h1>
+            <p class="header-subtitle">Үйлену тойына шақыру</p>
+        </div>
+    </header>
+
+    <section class="invitation-section">
+        <div class="invitation-container fade-in-scroll">
+            <h2>Құрметті қонақтар!</h2>
+            
+            <div class="poem-box">
+                <span class="poem-line">Екі жүрек тоғысты бақ бағында,</span>
+                <span class="poem-line">Жаратқанның нұр құйған шақ шағында.</span>
+                <span class="poem-line">Отау тігіп, босаға бекітпекші,</span>
+                <span class="poem-line">Өмірдің ең аяулы соқпағында.</span>
+                
+                <span class="poem-separator"><i class="fa-solid fa-infinity"></i></span>
+                
+                <span class="poem-line">Еламан мен Жансая қол ұстасып,</span>
+                <span class="poem-line">Үлкен өмір жолына қадам басты.</span>
+                <span class="poem-line">Ақ батамен демеу боп қайтыңыздар,</span>
+                <span class="poem-line">Бөлісіп бізбен бірге бұл қуанышты!</span>
+            </div>
+            <img src="w2.jpg" alt="Үйлену тойы" class="content-image">
+        </div>
+    </section>
+
+    <section class="details-section">
+        <div class="details-box fade-in-scroll">
+            <p class="section-tag">Той күні</p>
+            <div class="date-title-box gold-text">20 шілде 2026 жыл</div>
+            
+            <div class="calendar-container">
+                <div class="calendar-days-header">
+                    <div>дс</div><div>сс</div><div>ср</div><div>бс</div><div>жм</div><div>сб</div><div>жб</div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-cell empty"></div>
+                    <div class="calendar-cell">1</div><div class="calendar-cell">2</div><div class="calendar-cell">3</div><div class="calendar-cell">4</div><div class="calendar-cell">5</div><div class="calendar-cell">6</div>
+                    <div class="calendar-cell">7</div><div class="calendar-cell">8</div><div class="calendar-cell">9</div><div class="calendar-cell">10</div><div class="calendar-cell">11</div><div class="calendar-cell">12</div><div class="calendar-cell">13</div>
+                    <div class="calendar-cell">14</div><div class="calendar-cell">15</div><div class="calendar-cell">16</div><div class="calendar-cell">17</div><div class="calendar-cell">18</div><div class="calendar-cell">19</div><div class="calendar-cell selected-heart">20</div>
+                    <div class="calendar-cell">21</div><div class="calendar-cell">22</div><div class="calendar-cell">23</div><div class="calendar-cell">24</div><div class="calendar-cell">25</div><div class="calendar-cell">26</div><div class="calendar-cell">27</div>
+                    <div class="calendar-cell">28</div><div class="calendar-cell">29</div><div class="calendar-cell">30</div><div class="calendar-cell">31</div>
+                </div>
+            </div>
+
+            <div class="time-box">Басталуы сағат 19:00-де</div>
+            
+            <hr style="width: 35%; margin: 30px auto; border: 0; border-top: 2px solid var(--green-border);">
+            
+            <div class="restaurant-box">
+                <p class="section-tag">Мекен-жайымыз:</p>
+                <h3>«АЛТЫН ОРДА»<br>ТОЙХАНАСЫ</h3>
+                <p><i class="fa-solid fa-location-dot" style="color: var(--gold-solid); margin-right: 6px;"></i> Баян—Өлгий</p>
+                <img src="w3.jpg" alt="Тойхана" class="content-image">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="fade-in-scroll">
+            <h4 class="rsvp-title">Тапсырыс беру үшін:</h4>
+            <a href="tel:88479812" class="phone-link">
+                <i class="fa-solid fa-phone"></i> 88479812
+            </a>
+        </div>
+
+        <div class="developer-credits">
+            made by <span>Erasyl</span>
+        </div>
+    </footer>
+
+    <script>
+        const fadeElements = document.querySelectorAll('.fade-in-scroll');
+
+        const handleScroll = () => {
+            fadeElements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.9) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('DOMContentLoaded', handleScroll);
+        window.addEventListener('scroll', handleScroll);
+    </script>
+</body>
+</html>
